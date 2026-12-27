@@ -12,6 +12,20 @@
       "Resource": "arn:aws:s3:::ec-product-images/products/*"
     },
     {
+      "Sid": "DenyInsecureS3Access",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::ec-product-images/products/*",
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    },
+    {
       "Sid": "ReadApplicationSecrets",
       "Effect": "Allow",
       "Action": [
